@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "practice-planner",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "routes": [{ "pattern": "planner.sogrady.org", "custom_domain": true }],
+  // Only serve through planner.sogrady.org, which Cloudflare Access protects
+  "workers_dev": false,
+  "preview_urls": false,
+  // Keep localhost as the request host in `wrangler dev` (otherwise it becomes planner.sogrady.org and the DEV_AUTH_EMAIL bypass is ignored)
+  "dev": { "host": "localhost" },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/img/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "practice-planner",
+      "database_id": "034bc341-8252-4818-9551-1b7a78d0de51",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "IMAGES", "bucket_name": "practice-planner-images" }
+  ],
+  "vars": {
+    // From Zero Trust → Access → Applications → your app (see README)
+    "ACCESS_TEAM_DOMAIN": "sogrady.cloudflareaccess.com",
+    "ACCESS_AUD": "98307006b406bb6d1f627273479290ee9b6dde33eaafc6422bd9705eec83aeaf"
+  },
+  "observability": { "enabled": true }
+}

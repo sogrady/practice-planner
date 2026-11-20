@@ -1,0 +1,23 @@
+{
+  "name": "practice-planner",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:migrate:local": "wrangler d1 migrations apply practice-planner --local",
+    "db:migrate": "wrangler d1 migrations apply practice-planner --remote",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc",
+    "vendor": "cp node_modules/sortablejs/Sortable.min.js public/vendor/"
+  },
+  "dependencies": {
+    "hono": "^4.13.19",
+    "sortablejs": "^1.15.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261116.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.163.0"
+  },
+  "private": true,
+  "type": "module"
+}
