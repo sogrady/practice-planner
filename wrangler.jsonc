@@ -1,13 +1,16 @@
+// Template config. Don't put your own values here: `npm run setup` copies this file to
+// wrangler.local.jsonc (git-ignored) and fills it in, and the npm scripts use that copy when it exists.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "practice-planner",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
-  "routes": [{ "pattern": "planner.sogrady.org", "custom_domain": true }],
-  // Only serve through planner.sogrady.org, which Cloudflare Access protects
-  "workers_dev": false,
+  // Serves the app at practice-planner.<your-subdomain>.workers.dev. To use your own domain instead,
+  // run `npm run setup -- --domain practice.example.com` (or uncomment "routes" and set workers_dev to false).
+  // "routes": [{ "pattern": "practice.example.com", "custom_domain": true }],
+  "workers_dev": true,
   "preview_urls": false,
-  // Keep localhost as the request host in `wrangler dev` (otherwise it becomes planner.sogrady.org and the DEV_AUTH_EMAIL bypass is ignored)
+  // Keep localhost as the request host in `wrangler dev` (otherwise it becomes your custom domain and the DEV_AUTH_EMAIL bypass is ignored)
   "dev": { "host": "localhost" },
   "assets": {
     "directory": "./public",
@@ -19,7 +22,7 @@
     {
       "binding": "DB",
       "database_name": "practice-planner",
-      "database_id": "034bc341-8252-4818-9551-1b7a78d0de51",
+      "database_id": "REPLACE_WITH_DATABASE_ID",
       "migrations_dir": "migrations"
     }
   ],
@@ -28,8 +31,8 @@
   ],
   "vars": {
     // From Zero Trust → Access → Applications → your app (see README)
-    "ACCESS_TEAM_DOMAIN": "sogrady.cloudflareaccess.com",
-    "ACCESS_AUD": "98307006b406bb6d1f627273479290ee9b6dde33eaafc6422bd9705eec83aeaf"
+    "ACCESS_TEAM_DOMAIN": "REPLACE_WITH_TEAM_DOMAIN",
+    "ACCESS_AUD": "REPLACE_WITH_ACCESS_AUD"
   },
   "observability": { "enabled": true }
 }
